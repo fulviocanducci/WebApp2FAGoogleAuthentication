@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Url";
+}
+<h1>Url - QrCode</h1>
+<h2>Ativar Google Authenticator</h2>
+<p>Escaneie o QR Code abaixo no Google Authenticator:</p>
+<img src="@ViewBag.QRCodeImage" alt="QR Code" style="width: 256px"/>
+<form method="post" action="/users/verify">
+    <input type="hidden" name="secret" value="@ViewBag.Secret" />
+    <label>Código do Google Authenticator:</label>
+    <input type="text" name="code" required />
+    <button type="submit">Verificar</button>
+</form>
